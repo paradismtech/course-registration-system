@@ -32,6 +32,25 @@ export const createProgramme = async (payload) => {
 
   return response.data;
 };
+// get departments
+export const getDepartments = async () => {
+
+  const response = await api.get(
+    "/dean/departments"
+  );
+
+  return response.data;
+};
+
+// get hods
+export const getHods = async () => {
+
+  const response = await api.get(
+    "/dean/hods"
+  );
+
+  return response.data;
+};
 
 // assign HOD
 export const assignHOD = async (payload) => {
