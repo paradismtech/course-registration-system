@@ -40,7 +40,9 @@ const AssignHOD = () => {
         setDepartments(departmentsData || []);
         setHods(hodsData || []);
       } catch (err) {
-        console.log(err);
+        console.log(
+            err.response?.data || err.message
+        );
       }
     };
 
@@ -107,17 +109,14 @@ const AssignHOD = () => {
               className="border p-3 rounded w-full"
             >
               <option value="">Select HOD</option>
-              {hods.map((hod) => {
-                const user = hod.users || hod.user || {};
-                return (
-                  <option
-                    key={hod.id ?? user.id}
-                    value={user.id}
-                  >
-                    {user.full_name || user.name || `HOD ${hod.id}`}
-                  </option>
-                );
-              })}
+              {hods.map((hod) => (
+                <option
+                  key={hod.id}
+                  value={hod.id}
+                >
+                  {hod.full_name || `HOD ${hod.id}`}
+                </option>
+              ))}
             </select>
           </div>
 
